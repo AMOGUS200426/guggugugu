@@ -3,7 +3,7 @@ import os
 import random
 count_heh = random.randint(10,20)
 # Инициализация бота с использованием его токена
-bot = telebot.TeleBot("8001730905:AAF7e7rVxRhuzJIFgPBlEk6uVb0OA9AHrAc")
+bot = telebot.TeleBot("")
 
 # Обработчик команды '/start' и '/hello'
 @bot.message_handler(commands=['start', 'hello'])
