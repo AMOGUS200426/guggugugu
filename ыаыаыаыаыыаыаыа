@@ -1,0 +1,40 @@
+import telebot
+import os
+import random
+count_heh = random.randint(10,20)
+# Инициализация бота с использованием его токена
+bot = telebot.TeleBot("8001730905:AAF7e7rVxRhuzJIFgPBlEk6uVb0OA9AHrAc")
+
+# Обработчик команды '/start' и '/hello'
+@bot.message_handler(commands=['start', 'hello'])
+def send_welcome(message):
+    bot.reply_to(message, f'Привет! Я бот {bot.get_me().first_name}!')
+
+# Обработчик команды '/heh'
+@bot.message_handler(commands=['heh'])
+def send_heh(message):
+    count_heh = int(message.text.split()[1]) if len(message.text.split()) > 1 else 5
+    bot.reply_to(message, "he" * count_heh)
+
+# Обработчик команды '/mheh' (много хех)
+@bot.message_handler(commands=['mheh'])
+def send_heh(message):
+    count_heh = int(message.text.split()[1]) if len(message.text.split()) > 1 else 5
+    bot.reply_to(message, "hehehe" * count_heh)
+
+# Обработчик команды '/tmheh' (ОЧЕНЬ много хех)
+@bot.message_handler(commands=['tmheh'])
+def send_heh(message):
+    count_heh = int(message.text.split()[1]) if len(message.text.split()) > 1 else 5
+    bot.reply_to(message, "hehehehehehe" * count_heh)
+
+# Мемы
+@bot.message_handler(commands=['mem'])
+def send_mem(message):
+    images = os.listdir('images')
+    image = random.choice(images)
+    with open(f'images/{image}', 'rb') as f:  
+        bot.send_photo(message.chat.id, f)  
+
+# Запуск бота
+bot.polling()
